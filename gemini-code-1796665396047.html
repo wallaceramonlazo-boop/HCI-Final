@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App de Rutas y Estaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo" data-navigate="inicio">
+        <span class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </span>
+        <span class="logo-text">Título</span>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#" class="nav-item active" data-navigate="inicio">Inicio</a>
+      <a href="#" class="nav-item" data-navigate="mapa">Mapa</a>
+      <a href="#" class="nav-item" data-navigate="estacion">Estaciones</a>
+      <a href="#" class="nav-item" data-navigate="estacion">Planes</a>
+      <a href="#" class="nav-item" data-navigate="inicio">Ayuda</a>
+      <a href="#" class="nav-item" data-navigate="inicio">Perfil</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Notificaciones">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <button id="nav-cta" class="btn btn-primary btn-pill" data-navigate="mapa">Ver más</button>
+      <div class="avatar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- VISTA 1: INICIO -->
+    <section id="view-inicio" class="view active">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Cada Ruta mejor que la anterior<br>Encuentra tu Ruta!</h1>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-navigate="mapa">Continuar</button>
+            <button class="btn btn-outline btn-lg" data-navigate="mapa">Buscar</button>
+          </div>
+        </div>
+
+        <div class="hero-card-container">
+          <div class="blue-showcase-box">
+            <div class="dashed-inner-box"></div>
+
+            <div class="floating-badge badge-top-left">
+              <div class="badge-icon light-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3178F6" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="badge-info">
+                <span class="badge-title">Detalle</span>
+                <span class="badge-sub">Dato</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom-right">
+              <div class="badge-icon solid-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div class="badge-info">
+                <span class="badge-title">Detalle</span>
+                <span class="badge-sub">Dato</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" data-navigate="mapa">
+        <h2>Comienza ahora!</h2>
+        <p>Tu ruta te esta esperando</p>
+      </div>
+    </section>
+
+    <!-- VISTA 2: MAPA -->
+    <section id="view-mapa" class="view">
+      <div class="map-layout">
+        <!-- Panel Izquierdo -->
+        <aside class="map-sidebar">
+          <div class="sidebar-header">
+            <small class="kicker">Título</small>
+            <p class="subtitle">Texto de ejemplo corto</p>
+          </div>
+
+          <div class="form-group">
+            <label for="email-input">Correo electrónico</label>
+            <input type="email" id="email-input" placeholder="Correo" />
+          </div>
+
+          <div class="destination-list">
+            <div class="destination-card selected" data-dest="A">
+              <div class="dest-placeholder"></div>
+              <div class="dest-info">
+                <h4>Tu destino A</h4>
+                <p>Texto de ejemplo</p>
+                <div class="dest-meta">
+                  <span class="meta-blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <rect x="2" y="7" width="20" height="10" rx="5"/>
+                    </svg>
+                    Dato
+                  </span>
+                  <span class="meta-gray">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Dato
+                  </span>
+                </div>
+              </div>
+              <span class="chevron">&rsaquo;</span>
+            </div>
+
+            <div class="destination-card" data-dest="B">
+              <div class="dest-placeholder"></div>
+              <div class="dest-info">
+                <h4>Tu destino B</h4>
+                <p>Texto de ejemplo</p>
+                <div class="dest-meta">
+                  <span class="meta-blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <rect x="2" y="7" width="20" height="10" rx="5"/>
+                    </svg>
+                    Dato
+                  </span>
+                  <span class="meta-gray">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Dato
+                  </span>
+                </div>
+              </div>
+              <span class="chevron">&rsaquo;</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Mapa Central -->
+        <div class="map-canvas-wrapper">
+          <div class="map-graphic" id="interactive-map">
+            <!-- Mapa vectorial estilizado -->
+            <svg viewBox="0 0 600 480" class="city-map-svg">
+              <rect width="600" height="480" fill="#FFFFFF"/>
+              <!-- Manzanas grises -->
+              <polygon points="10,10 110,10 85,70 10,45" fill="#E2E5E9"/>
+              <polygon points="125,10 210,10 185,65 100,65" fill="#E2E5E9"/>
+              <polygon points="225,10 310,10 310,85 210,85" fill="#E2E5E9"/>
+              <polygon points="360,10 470,10 455,60 360,60" fill="#E2E5E9"/>
+              <polygon points="485,10 590,10 570,115 470,95" fill="#E2E5E9"/>
+              <polygon points="10,120 75,165 75,235 10,235" fill="#E2E5E9"/>
+              <polygon points="90,175 185,225 140,225 90,225" fill="#E2E5E9"/>
+              <polygon points="220,100 320,100 300,185 195,140" fill="#E2E5E9"/>
+              <polygon points="335,75 430,75 405,155 315,155" fill="#E2E5E9"/>
+              <polygon points="420,170 495,130 535,150 470,235" fill="#E2E5E9"/>
+              <polygon points="50,255 155,255 155,345 95,345 95,295 50,295" fill="#E2E5E9"/>
+              <polygon points="170,255 280,255 245,315 170,315" fill="#E2E5E9"/>
+              <polygon points="10,360 80,360 80,470 10,470" fill="#E2E5E9"/>
+              <polygon points="95,360 190,360 155,425 95,425" fill="#E2E5E9"/>
+              <polygon points="255,335 335,235 425,280 355,390" fill="#E2E5E9"/>
+              <polygon points="440,290 545,345 485,445 385,395" fill="#E2E5E9"/>
+              <polygon points="210,395 290,445 265,470 185,470" fill="#E2E5E9"/>
+
+              <!-- Áreas verdes (Parques) -->
+              <polygon points="20,10 105,10 90,45" fill="#8CD778"/>
+              <polygon points="165,25 225,55 195,115 135,85" fill="#8CD778"/>
+              <polygon points="10,55 215,155 195,180 10,95" fill="#8CD778"/>
+              <polygon points="315,10 345,10 345,55 315,55" fill="#8CD778"/>
+              <polygon points="355,140 395,160 365,215 325,195" fill="#8CD778"/>
+              <polygon points="470,70 500,75 490,120 460,115" fill="#8CD778"/>
+              <polygon points="445,175 480,195 450,250 415,230" fill="#8CD778"/>
+              <polygon points="10,275 40,275 40,345 10,345" fill="#8CD778"/>
+              <polygon points="205,270 250,270 235,305 205,305" fill="#8CD778"/>
+              <polygon points="250,350 325,395 295,435 225,395" fill="#8CD778"/>
+              <polygon points="365,415 445,455 430,470 345,470" fill="#8CD778"/>
+
+              <!-- Áreas azules (Agua) -->
+              <polygon points="215,10 255,10 240,40 205,30" fill="#7AC3F9"/>
+              <polygon points="105,155 185,205 105,205" fill="#7AC3F9"/>
+              <polygon points="45,255 68,255 68,345 45,345" fill="#7AC3F9"/>
+              <polygon points="155,275 195,275 195,335 155,335" fill="#7AC3F9"/>
+              <polygon points="480,235 565,275 540,335 455,295" fill="#7AC3F9"/>
+              <polygon points="95,440 155,470 95,470" fill="#7AC3F9"/>
+
+              <!-- Ruta Naranja -->
+              <polyline id="route-path"
+                points="145,315 162,315 162,332 195,332 238,358 328,225 438,282 485,195 468,185"
+                fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Punto inicio ruta -->
+              <circle cx="145" cy="315" r="4.5" fill="#FF5A1F"/>
+
+              <!-- Puntos de interés azules -->
+              <circle cx="82" cy="180" r="8" fill="#4A89F3" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="585" cy="215" r="8" fill="#4A89F3" stroke="#FFFFFF" stroke-width="2.5"/>
+
+              <!-- Punto rojo intermedio -->
+              <circle id="mid-marker" cx="290" cy="282" r="14" fill="#EF4444" stroke="#FFFFFF" stroke-width="3"/>
+
+              <!-- Pin de destino naranja -->
+              <g transform="translate(454, 150)">
+                <path d="M14 0C6.27 0 0 6.27 0 14c0 10.5 14 24 14 24s14-13.5 14-24c0-7.73-6.27-14-14-14zm0 19c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="#FF5A1F"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Controles de Zoom -->
+          <div class="zoom-controls">
+            <button id="zoom-in" class="zoom-btn" aria-label="Acercar">+</button>
+            <button id="zoom-out" class="zoom-btn" aria-label="Alejar">&minus;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: ESTACIÓN / DETALLE DE RUTA -->
+    <section id="view-estacion" class="view">
+      <div class="breadcrumb">
+        <span data-navigate="inicio" class="crumb-link">Dato</span>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span data-navigate="mapa" class="crumb-link">Dato</span>
+        <span class="crumb-sep">&rsaquo;</span>
+      </div>
+
+      <div class="station-grid">
+        <!-- Columna Izquierda -->
+        <div class="station-left">
+          <div class="dashed-map-frame">
+            <svg viewBox="0 0 600 420" class="city-map-svg">
+              <rect width="600" height="420" fill="#FFFFFF"/>
+              <polygon points="10,10 110,10 85,70 10,45" fill="#E2E5E9"/>
+              <polygon points="125,10 210,10 185,65 100,65" fill="#E2E5E9"/>
+              <polygon points="225,10 310,10 310,85 210,85" fill="#E2E5E9"/>
+              <polygon points="360,10 470,10 455,60 360,60" fill="#E2E5E9"/>
+              <polygon points="485,10 590,10 570,115 470,95" fill="#E2E5E9"/>
+              <polygon points="220,100 320,100 300,185 195,140" fill="#E2E5E9"/>
+              <polygon points="335,75 430,75 405,155 315,155" fill="#E2E5E9"/>
+              <polygon points="50,245 155,245 155,335 95,335 95,285 50,285" fill="#E2E5E9"/>
+              <polygon points="170,245 280,245 245,305 170,305" fill="#E2E5E9"/>
+              <polygon points="255,315 335,215 425,260 355,370" fill="#E2E5E9"/>
+              <polygon points="440,270 545,325 485,405 385,375" fill="#E2E5E9"/>
+
+              <polygon points="165,25 225,55 195,115 135,85" fill="#8CD778"/>
+              <polygon points="10,55 215,155 195,180 10,95" fill="#8CD778"/>
+              <polygon points="355,140 395,160 365,215 325,195" fill="#8CD778"/>
+              <polygon points="445,175 480,195 450,250 415,230" fill="#8CD778"/>
+              <polygon points="10,265 40,265 40,335 10,335" fill="#8CD778"/>
+              <polygon points="250,330 325,375 295,410 225,375" fill="#8CD778"/>
+
+              <polygon points="105,155 185,205 105,205" fill="#7AC3F9"/>
+              <polygon points="45,245 68,245 68,335 45,335" fill="#7AC3F9"/>
+              <polygon points="155,265 195,265 195,325 155,325" fill="#7AC3F9"/>
+              <polygon points="480,215 565,255 540,315 455,275" fill="#7AC3F9"/>
+
+              <polyline points="145,295 162,295 162,312 195,312 238,338 328,205 438,262 485,175 468,165"
+                fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="145" cy="295" r="4.5" fill="#FF5A1F"/>
+
+              <g transform="translate(454, 130)">
+                <path d="M14 0C6.27 0 0 6.27 0 14c0 10.5 14 24 14 24s14-13.5 14-24c0-7.73-6.27-14-14-14zm0 19c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="#FF5A1F"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="thumbnail-row">
+            <div class="dashed-thumb"></div>
+            <div class="dashed-thumb"></div>
+          </div>
+
+          <div class="info-bottom-card">
+            <h3>Carga tu auto en minutos</h3>
+            <p>Texto de ejemplo para describir esta parte de la pantalla</p>
+          </div>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="station-right">
+          <div class="summary-card">
+            <h2>Gracias por escoger<br>Esta Ruta!</h2>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span class="row-label">Descripción breve de esta sección</span>
+                <span class="row-value" id="summary-data-1">Dato</span>
+              </div>
+              <div class="summary-row">
+                <span class="row-label">Descripción breve de esta sección</span>
+                <span class="row-value" id="summary-data-2">Dato</span>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button id="btn-choose-route" class="btn btn-primary btn-block">Elegir Ruta</button>
+              <button class="btn btn-outline btn-block" data-navigate="inicio">Continuar</button>
+            </div>
+          </div>
+
+          <div class="dashed-side-box"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
